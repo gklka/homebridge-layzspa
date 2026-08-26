@@ -1,0 +1,125 @@
+{
+  "pluginAlias": "LayZSpa",
+  "pluginType": "platform",
+  "singular": true,
+  "headerDisplay": "Connects to the Bestway cloud and exposes each Lay-Z-Spa as a thermostat (current temperature, target temperature, heater) plus a switch for the filter pump. Use the same account you sign in to the Bestway app with.",
+  "footerDisplay": "Trouble? Run `layzspa-probe --username <email> --password <password> --discover` to find which regional server holds your account and what your spa reports.",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "title": "Name",
+        "type": "string",
+        "default": "Lay-Z-Spa",
+        "required": true,
+        "description": "Name used in the Homebridge log."
+      },
+      "username": {
+        "title": "Bestway account email",
+        "type": "string",
+        "required": true,
+        "format": "email"
+      },
+      "password": {
+        "title": "Bestway account password",
+        "type": "string",
+        "required": true,
+        "x-schema-form": {
+          "type": "password"
+        }
+      },
+      "region": {
+        "title": "Region",
+        "type": "string",
+        "default": "eu",
+        "required": true,
+        "oneOf": [
+          {
+            "title": "Europe",
+            "enum": [
+              "eu"
+            ]
+          },
+          {
+            "title": "United States",
+            "enum": [
+              "us"
+            ]
+          },
+          {
+            "title": "Global / China",
+            "enum": [
+              "cn"
+            ]
+          }
+        ],
+        "description": "Which regional server holds your account. This has to match the server the app signed you up on, not simply where you live. Run layzspa-probe --discover to find the right backend and region together."
+      },
+      "pollInterval": {
+        "title": "Poll interval (seconds)",
+        "type": "integer",
+        "default": 60,
+        "minimum": 15,
+        "maximum": 3600,
+        "description": "How often to ask the cloud for the spa's status. The pump only reports every so often, so going below 30s gains little."
+      },
+      "autoPowerOn": {
+        "title": "Switch the spa on automatically",
+        "type": "boolean",
+        "default": true,
+        "description": "When the heater or filter is turned on while the spa is powered off, power it on in the same request."
+      },
+      "includeUnknownDevices": {
+        "title": "Include unrecognised devices",
+        "type": "boolean",
+        "default": false,
+        "description": "Try to expose devices whose product name is not a known spa. Only useful when troubleshooting a new model."
+      },
+      "appId": {
+        "title": "Gizwits application id",
+        "type": "string",
+        "description": "Only set this if sign-in fails with \"user does not exist\" in every region. Gizwits accounts are scoped to the app's application id, so an account created by an app version using a different id is invisible to the default one. Read it from the X-Gizwits-Application-Id header in a capture of the official app's traffic."
+      },
+      "backend": {
+        "title": "Backend",
+        "type": "string",
+        "default": "gizwits",
+        "required": true,
+        "oneOf": [
+          {
+            "title": "Gizwits - Lay-Z-Spa / Smart Hub app",
+            "enum": [
+              "gizwits"
+            ]
+          },
+          {
+            "title": "SmartSpa - Bestway Connect app (July 2026 onwards)",
+            "enum": [
+              "smartspa"
+            ]
+          }
+        ],
+        "description": "Which Bestway cloud your account is registered on. The Bestway Connect app moved to the SmartSpa gateway in July 2026; those accounts do not exist on Gizwits at all and sign-in there fails with \"user does not exist\". Run layzspa-probe --discover if unsure."
+      }
+    }
+  },
+  "layout": [
+    "username",
+    "password",
+    "backend",
+    "region",
+    {
+      "type": "fieldset",
+      "title": "Advanced",
+      "expandable": true,
+      "expanded": false,
+      "items": [
+        "name",
+        "pollInterval",
+        "autoPowerOn",
+        "includeUnknownDevices",
+        "appId"
+      ]
+    }
+  ]
+}

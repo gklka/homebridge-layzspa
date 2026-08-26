@@ -1,0 +1,45 @@
+{
+  "name": "homebridge-layzspa",
+  "displayName": "Lay-Z-Spa",
+  "version": "1.0.0",
+  "description": "Homebridge plugin for Bestway Lay-Z-Spa hot tubs: current temperature, heater, filter pump and target temperature in HomeKit.",
+  "author": "Gruber Krist\u00f3f",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gklka/homebridge-layzspa.git"
+  },
+  "bugs": {
+    "url": "https://github.com/gklka/homebridge-layzspa/issues"
+  },
+  "homepage": "https://github.com/gklka/homebridge-layzspa#readme",
+  "main": "index.js",
+  "bin": {
+    "layzspa-probe": "bin/layzspa-probe.js"
+  },
+  "engines": {
+    "node": "^20 || ^22 || ^24",
+    "homebridge": "^1.8.0 || ^2.0.0"
+  },
+  "keywords": [
+    "homebridge-plugin",
+    "bestway",
+    "lay-z-spa",
+    "layzspa",
+    "saluspa",
+    "hot-tub",
+    "airjet",
+    "hydrojet",
+    "gizwits"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "files": [
+    "index.js",
+    "lib/",
+    "bin/",
+    "config.schema.json",
+    "README.md"
+  ]
+}
