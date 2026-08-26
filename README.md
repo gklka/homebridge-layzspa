@@ -60,11 +60,10 @@ by some 2025-era pumps (QR-code "share" pairing, no account login).
 
 ## Install
 
-Search for **Lay-Z-Spa** in the Homebridge UI's plugin browser, or install it
-from the command line:
+Not on npm — install it straight from this repository:
 
 ```bash
-sudo npm install -g --prefix /usr @gklka/homebridge-layzspa
+sudo npm install -g --prefix /usr git+https://github.com/gklka/homebridge-layzspa.git
 sudo systemctl restart homebridge
 ```
 

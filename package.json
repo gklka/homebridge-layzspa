@@ -1,5 +1,5 @@
 {
-  "name": "@gklka/homebridge-layzspa",
+  "name": "homebridge-layzspa",
   "displayName": "Lay-Z-Spa",
   "version": "1.0.1",
   "description": "Homebridge plugin for Bestway Lay-Z-Spa hot tubs: current temperature, heater, filter pump and target temperature in HomeKit.",
@@ -41,8 +41,5 @@
     "bin/",
     "config.schema.json",
     "README.md"
-  ],
-  "publishConfig": {
-    "access": "public"
-  }
+  ]
 }
