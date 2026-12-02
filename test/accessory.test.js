@@ -186,6 +186,23 @@ test('reports "no response" while the spa is unreachable', () => {
   );
 });
 
+test('pushes "off" when the spa becomes unreachable, so the Home app does not flash the last live state', () => {
+  const { handler, accessory } = build(AIRJET_ATTRS);
+  handler.syncCharacteristics();
+  const thermostat = accessory.getService(Service.Thermostat);
+  const filter = accessory.getServiceById(Service.Switch, 'filter');
+  assert.equal(filter.valueOf(Characteristic.On), true);
+
+  handler.showUnavailable();
+
+  assert.equal(thermostat.valueOf(Characteristic.TargetHeatingCoolingState),
+    Characteristic.TargetHeatingCoolingState.OFF);
+  assert.equal(thermostat.valueOf(Characteristic.CurrentHeatingCoolingState),
+    Characteristic.CurrentHeatingCoolingState.OFF);
+  assert.equal(filter.valueOf(Characteristic.On), false);
+  assert.equal(thermostat.valueOf(Characteristic.CurrentTemperature), 34);
+});
+
 test('a poll that arrives after a local write does not undo it', () => {
   const { handler, state } = build(AIRJET_ATTRS);
   handler.state.applyLocal({ heat_power: 0 });
